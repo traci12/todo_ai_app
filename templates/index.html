@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do App with TaskMaster</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+    <h1>To-Do App <small class="text-muted">with TaskMaster AI</small></h1>
+
+    <form method="POST" class="mb-4">
+        <input type="text" name="query" placeholder="Ask TaskMaster..." class="form-control" required>
+        <button type="submit" class="btn btn-primary mt-2">Submit</button>
+    </form>
+
+    {% for category in categories %}
+        <h3>{{ category.name }}</h3>
+        {% for list_obj in category.lists %}
+            <h5>List: {{ list_obj.name }}</h5>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Title</th><th>Description</th><th>Priority</th><th>Deadline</th><th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for task in list_obj.tasks %}
+                    <tr>
+                        <td>{{ task.title }}</td>
+                        <td>{{ task.description }}</td>
+                        <td>{{ task.priority }}</td>
+                        <td>{{ task.deadline.strftime('%Y-%m-%d %H:%M') if task.deadline else '' }}</td>
+                        <td>{{ task.status }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endfor %}
+    {% endfor %}
+</body>
+</html>
